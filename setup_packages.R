@@ -11,10 +11,10 @@ cran_packages <- c(
 )
 
 github_packages <- list(
-    hdcrt      = "AnonymousStat/hdcrt",
-    hdcrtRepro = "AnonymousStat/hdcrtRepro",
     RidgeVar = "xliusufe/RidgeVar",
-    hdtest = "xliusufe/hdtest"
+    hdtest = "xliusufe/hdtest",
+    hdcrt      = "AnonymousStat/hdcrt",
+    hdcrtRepro = "AnonymousStat/hdcrtRepro"
 )
 
 # Install devtools if needed.
