@@ -67,7 +67,6 @@
 
 library(mnormt)
 library(Matrix)
-library(hdtest)
 # Load the package implementing the proposed method.
 library(hdcrt)
 # Load the reproducibility support package, including utility functions
@@ -96,7 +95,7 @@ partial_test_simulation <- function(dat, q)
 
     ygz <- ygztest(y, u, x)
 
-    clc <- hdtest::pvalclc(list(X = x, Y = y, Z = u))
+    clc <- hdcrtRepro::pvalclc(x, y, u)
 
     alphahat <- sprest(y, u, status)
     zhat <- c(u%*%alphahat)

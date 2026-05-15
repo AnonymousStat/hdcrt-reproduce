@@ -53,9 +53,6 @@
 
 library(mnormt)
 library(Matrix)
-# install.packages("glmnet")
-library(RidgeVar)
-library(hdtest)
 # Load the package implementing the proposed method.
 library(hdcrt)
 # Load the reproducibility support package, including utility functions
@@ -87,19 +84,11 @@ uncensored_methods <- function(dat) {
     cgz_pval <- cgztest(x, y)$pvals
 
     # RP test: Liu et al. (2023)
-    rp_pval <- hdtest::pvalrp(
-        list(Y = y, X = x),
-        rho = 0.4
-    )$pvals
+    rp_pval <- hdcrtRepro::pvalrp(x, y, rho = 0.4)$pvals
 
     # GC test: Guo and Chen (2016)
-    gc_pval <- hdtest::pvalgc(
-        list(
-            Y = y - mean(y),
-            X = t(t(x) - colMeans(x)),
-            Z = NULL
-        ),
-        family = "gaussian"
+    gc_pval <- hdcrtRepro::pvalgc(
+        t(t(x) - colMeans(x)), y - mean(y), NULL, family = "gaussian"
     )$pvals
 
     pvals <- c(

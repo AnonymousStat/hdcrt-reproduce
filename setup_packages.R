@@ -11,8 +11,6 @@ cran_packages <- c(
 )
 
 github_packages <- list(
-    RidgeVar = "xliusufe/RidgeVar",
-    hdtest = "xliusufe/hdtest",
     hdcrt      = "AnonymousStat/hdcrt",
     hdcrtRepro = "AnonymousStat/hdcrtRepro"
 )
