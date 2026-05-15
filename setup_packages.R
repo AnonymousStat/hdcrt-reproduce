@@ -1,7 +1,6 @@
 # Check and install required packages for the reproducibility scripts.
 
 cran_packages <- c(
-    "RidgeVar",
     "Matrix",
     "mnormt",
     "ggplot2",
